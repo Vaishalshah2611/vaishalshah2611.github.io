@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vaishal Shah — AI/ML Engineer & Founder</title>
+<meta name="description" content="Vaishal Shah — Senior AI/ML Engineer specializing in agentic AI and cloud platforms. Founder of OpsFabric, an AI reliability engineer for the cloud." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0f17; --bg2:#0f1623; --panel:#121a2a; --line:#1e293b;
+    --ink:#e6edf6; --muted:#93a4bd; --accent:#10b981; --accent2:#38bdf8;
+    --max:1040px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .accent{color:var(--accent)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,15,23,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:18px}
+  .logo span{color:var(--accent)}
+  .navlinks{display:flex;gap:26px;font-size:14.5px;color:var(--muted);font-weight:500}
+  .navlinks a:hover{color:var(--ink)}
+  @media(max-width:680px){.navlinks{display:none}}
+
+  /* hero */
+  header.hero{position:relative;overflow:hidden;padding:96px 0 72px}
+  header.hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(60% 50% at 20% 0%, rgba(16,185,129,.14), transparent 70%),
+    radial-gradient(50% 40% at 90% 10%, rgba(56,189,248,.10), transparent 70%);pointer-events:none}
+  .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:18px}
+  h1{font-size:clamp(38px,7vw,68px);line-height:1.04;font-weight:900;letter-spacing:-.03em}
+  .role{font-size:clamp(18px,3vw,24px);font-weight:600;color:var(--ink);margin-top:14px}
+  .role b{color:var(--accent)}
+  .tagline{color:var(--muted);font-size:18px;max-width:620px;margin-top:20px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:14.5px;border:1px solid var(--line);transition:.15s}
+  .btn.primary{background:var(--accent);color:#04130d;border-color:var(--accent)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* sections */
+  section{padding:58px 0;border-top:1px solid var(--line)}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px;margin-bottom:10px}
+  h2{font-size:clamp(26px,4vw,34px);font-weight:800;letter-spacing:-.02em}
+  .lead{color:var(--muted);font-size:17px;max-width:680px;margin-top:14px}
+
+  /* featured opsfabric */
+  .feature{margin-top:26px;background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(56,189,248,.05));border:1px solid var(--line);border-radius:18px;padding:30px}
+  .feature h3{font-size:24px;font-weight:800}
+  .feature h3 .of{color:var(--accent)}
+  .feature p{color:var(--muted);margin-top:10px;max-width:760px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .pill{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 13px;background:var(--bg2)}
+  .feature .links{margin-top:20px;display:flex;gap:18px;font-weight:600;font-size:14.5px}
+  .feature .links a{color:var(--accent)}
+
+  /* experience */
+  .job{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+  .job:first-of-type{border-top:none}
+  .job .when{color:var(--muted);font-size:13.5px;font-weight:500}
+  .job .where{font-weight:700;font-size:18px}
+  .job .title{color:var(--accent);font-weight:600;font-size:15px;margin:2px 0 10px}
+  .job ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .job li{color:var(--muted);font-size:15px;padding-left:18px;position:relative}
+  .job li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+  @media(max-width:680px){.job{grid-template-columns:1fr;gap:8px}}
+
+  /* skills */
+  .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:26px}
+  .skillcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .skillcard h4{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:13px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink)}
+
+  /* two-col lists */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-top:24px}
+  .cols div{color:var(--muted);font-size:15px;padding-left:18px;position:relative}
+  .cols div::before{content:"✦";position:absolute;left:0;color:var(--accent);font-size:12px}
+  @media(max-width:680px){.cols{grid-template-columns:1fr}}
+
+  .edu{margin-top:24px;display:flex;flex-direction:column;gap:16px}
+  .edu .e{border-left:2px solid var(--accent);padding-left:16px}
+  .edu .e b{font-size:17px}
+  .edu .e span{color:var(--muted);font-size:14px;display:block}
+
+  footer{border-top:1px solid var(--line);padding:46px 0;text-align:center}
+  footer .flinks{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:18px;font-weight:600}
+  footer .flinks a:hover{color:var(--accent)}
+  footer small{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Vaishal<span>.</span>Shah</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#opsfabric">OpsFabric</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI/ML Engineer · Founder</div>
+    <h1>I build <span class="accent">agentic AI</span><br/>for the cloud.</h1>
+    <div class="role">Senior AI/ML Engineer &amp; <b>Founder of OpsFabric</b></div>
+    <p class="tagline">5+ years building multi-agent LLM systems and cloud-native platforms on AWS &amp; Azure. Right now I'm building OpsFabric — an AI reliability engineer that keeps cloud infrastructure alive.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:vaishal2611@gmail.com">Get in touch</a>
+      <a class="btn ghost" href="Vaishal_Shah_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+      <a class="btn ghost" href="https://opsfabric.ai" target="_blank" rel="noopener">OpsFabric ↗</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">About</div>
+    <h2>Engineer first, founder by obsession.</h2>
+    <p class="lead">I've spent my career building the unglamorous-but-critical layer that keeps systems running — DevOps, AIOps, and now agentic AI. I design multi-agent systems with orchestration, tool-use, persistent memory, and RAG grounding for real enterprise automation. Today I'm <b style="color:var(--ink)">Lead AI Engineer at CGI</b> and the <b style="color:var(--ink)">founder of OpsFabric</b>, applying everything I've learned about reliability and AI to one idea: software should keep itself alive.</p>
+  </div>
+</section>
+
+<section id="opsfabric">
+  <div class="wrap">
+    <div class="kicker">What I'm building</div>
+    <h2>OpsFabric</h2>
+    <div class="feature">
+      <h3><span class="of">OpsFabric</span> — an AI reliability engineer for your cloud</h3>
+      <p>A team of AI agents that does what an on-call engineer does, around the clock. <b style="color:var(--ink)">Proactively</b> it audits your cloud, finds the monitoring blindspots, and creates the alarms you're missing. <b style="color:var(--ink)">Reactively</b> it handles incidents end-to-end — reads the logs, finds root cause, remediates, and documents — autonomously, as a copilot, or with one human approval. It learns from every incident through the Company Brain, so it never solves the same problem twice.</p>
+      <div class="pills">
+        <span class="pill">LangGraph multi-agent</span>
+        <span class="pill">AWS · Azure · GCP</span>
+        <span class="pill">CloudWatch</span>
+        <span class="pill">RAG + Knowledge Graph</span>
+        <span class="pill">Human-in-the-loop</span>
+        <span class="pill">Open-source audit (PyPI)</span>
+      </div>
+      <div class="links">
+        <a href="https://opsfabric.ai" target="_blank" rel="noopener">opsfabric.ai ↗</a>
+        <a href="https://pypi.org/project/opsfabric-discovery/" target="_blank" rel="noopener">opsfabric-discovery (open source) ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker">Experience</div>
+    <h2>Where I've built</h2>
+
+    <div class="job">
+      <div class="when">Nov 2025 — Present</div>
+      <div>
+        <div class="where">CGI — Canada</div>
+        <div class="title">Lead AI Engineer · CGI AI HUB</div>
+        <ul>
+          <li>Architecting enterprise agentic-AI solutions on AWS; multi-agent system integrating Jira, Confluence, GitHub &amp; AWS for autonomous engineering workflows.</li>
+          <li>LLM reasoning &amp; tool-use on Amazon Bedrock; hierarchical agent orchestration with multi-step reasoning and sub-agent delegation.</li>
+          <li>Persistent memory on PostgreSQL + vector embeddings and RAG grounding to cut hallucinations; shipped a full enterprise demo in two weeks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">Sep 2022 — Present</div>
+      <div>
+        <div class="where">ViaRail Canada</div>
+        <div class="title">Lead AIOps Engineer</div>
+        <ul>
+          <li>AI-driven monitoring, incident detection &amp; remediation across cloud infra.</li>
+          <li>Architected AWS EKS clusters across 7 environments; CI/CD with CodePipeline/CodeBuild/CodeDeploy.</li>
+          <li>Custom CloudWatch dashboards and proactive alerting; maintained Security Hub compliance above 96%.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">2022 — 2025</div>
+      <div>
+        <div class="where">National Bank of Canada</div>
+        <div class="title">AI Agent Developer (2025) · DevOps Lead (2022–2024)</div>
+        <ul>
+          <li>Built an agentic system to automate Solution Architecture Reviews (LangFlow + Bedrock), parsing Draw.io diagrams and matching against governance standards — hours of review cut to minutes.</li>
+          <li>Led the migration from legacy systems to AWS with end-to-end IaC and CI/CD pipelines (Jenkins, Terraform, Vault).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">2024 — 2025</div>
+      <div>
+        <div class="where">CGI — Internal</div>
+        <div class="title">GenAI DevOps Lead</div>
+        <ul>
+          <li>Led GenAI adoption on AWS — LLMs to automate docs, propose architectures, and generate IaC (CloudFormation/Terraform).</li>
+          <li>RAG pipelines on Lambda, S3, OpenSearch, Pinecone/FAISS; Architecture-as-Code proofs of concept.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="when">2019 — 2022</div>
+      <div>
+        <div class="where">BlackBerry · Openxcell Technolabs</div>
+        <div class="title">Systems Analyst · DevOps Engineer</div>
+        <ul>
+          <li>Terraform/Terragrunt on AWS EKS; Kube-Prometheus monitoring; improved log efficiency 10× for an ECS product team.</li>
+          <li>Built CI/CD pipelines, containerized apps (Docker/Kubernetes), monitoring with ELK and Prometheus/Grafana.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker">Skills</div>
+    <h2>What I work with</h2>
+    <div class="skillgrid">
+      <div class="skillcard"><h4>AI / Agents</h4><div class="chips">
+        <span class="chip">AWS Bedrock</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">LangFlow</span><span class="chip">Agno</span><span class="chip">MCP</span><span class="chip">Multi-Agent Systems</span><span class="chip">Tool-Use</span>
+      </div></div>
+      <div class="skillcard"><h4>RAG &amp; Vector DBs</h4><div class="chips">
+        <span class="chip">pgvector</span><span class="chip">OpenSearch</span><span class="chip">Pinecone</span><span class="chip">FAISS</span><span class="chip">Knowledge Graphs</span><span class="chip">Semantic Search</span>
+      </div></div>
+      <div class="skillcard"><h4>Cloud</h4><div class="chips">
+        <span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">GCP</span><span class="chip">Lambda</span><span class="chip">EKS</span><span class="chip">API Gateway</span><span class="chip">Step Functions</span>
+      </div></div>
+      <div class="skillcard"><h4>Infra &amp; DevOps</h4><div class="chips">
+        <span class="chip">Terraform</span><span class="chip">CloudFormation</span><span class="chip">CDK</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">CI/CD</span>
+      </div></div>
+      <div class="skillcard"><h4>Languages</h4><div class="chips">
+        <span class="chip">Python</span><span class="chip">Bash</span><span class="chip">HCL</span><span class="chip">SQL</span><span class="chip">YAML</span>
+      </div></div>
+      <div class="skillcard"><h4>Observability &amp; Data</h4><div class="chips">
+        <span class="chip">CloudWatch</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Datadog</span><span class="chip">PostgreSQL</span><span class="chip">DynamoDB</span>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="kicker">Certifications</div>
+    <h2>Credentials</h2>
+    <div class="cols">
+      <div>AWS Certified Solutions Architect – Associate</div>
+      <div>Azure Solutions Architect Expert</div>
+      <div>Azure Administrator Associate</div>
+      <div>HashiCorp Certified: Terraform Associate</div>
+      <div>RedHat Certified System Administrator (RHCSA)</div>
+      <div>GenAI on AWS</div>
+      <div>Prompt Engineering (DeepLearning.AI)</div>
+      <div>GitHub Copilot Certified</div>
+      <div>3× MongoDB University Certified</div>
+      <div>Certificate of Excellence — CGI SVP</div>
+    </div>
+    <div class="edu" style="margin-top:34px">
+      <div class="e"><b>Post-Graduate Diploma, Cloud Computing for Big Data</b><span>Lambton College, Toronto · 2021–2022 · GPA 3.54/4.0</span></div>
+      <div class="e"><b>B.E. Computer Engineering</b><span>Kadi Sarva Vishwavidyalaya, India · 2015–2019</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="flinks">
+      <a href="mailto:vaishal2611@gmail.com">Email</a>
+      <a href="https://github.com/vaishal2611" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vaishal2611" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://opsfabric.ai" target="_blank" rel="noopener">OpsFabric</a>
+      <a href="Vaishal_Shah_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+    <small>Toronto, Canada · Building <span class="accent">OpsFabric</span> · © 2026 Vaishal Shah</small>
+  </div>
+</footer>
+
+</body>
+</html>
